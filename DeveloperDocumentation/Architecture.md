@@ -3,7 +3,7 @@
 
 This document serve to explain some stuff
 
-[IoC Container](#iocContainer)
+<a name="iocContainer">IoC Container</a>
 ------------- 
 
 The IoC container used in this project is AutoFac, selected due to ease of use, as well as good documentation and multiple examples of people using it on their Xamarin project.
