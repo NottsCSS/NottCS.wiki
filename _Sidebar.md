@@ -1,6 +1,6 @@
 
 Developer Zone
 -----------
-[Project Architecture](DeveloperDocumentation/Architecture)
+[Project Architecture](Architecture)
 
-[Standards](DeveloperDocumentation/Standards)
+[Standards](Standards)
