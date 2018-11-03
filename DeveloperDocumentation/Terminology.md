@@ -1,4 +1,4 @@
 Page terminologies
 --------------
 
-![MasterDetailLabel](MasterDetailPageLabel.png)
+[[Images/MasterDetailPagelabel.png]]
