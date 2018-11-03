@@ -1,5 +1,14 @@
 This document serve to explain some stuff
 
+# Table of Contents
+1. [IoC Container](#ioc-container)
+2. [ViewModelLocator](#viewmodellocator)
+3. [Logging](#logging)
+4. [Navigation Service](#navigation-service)
+5. [DTO](#dto)
+
+
+
 IoC Container
 ------------- 
 The IoC container used in this project is AutoFac, selected due to ease of use, as well as good documentation and multiple examples of people using it on their Xamarin project.
