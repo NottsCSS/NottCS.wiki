@@ -1,4 +1,0 @@
-Page terminologies
---------------
-
-[[MasterDetailPagelabel.png]]

@@ -62,12 +62,25 @@ public MainViewModel(ILogger<MainViewModel> logger)
 -----------------
 Navigation Service
 -----------
-Since this application has been updated to use a drawer style, there are 2 ways for navigation to happen.
+Since this application has been updated to use a drawer style, there are **2** ways for navigation to happen. Page terminologies illustrated [here](Terminologies)
 
-1. Replace the  
+**1. Replace the Detail page.** This is needed when an item on the Drawer/Menu Page is selected.
+
+ Usage:
+```csharp
+await _navigationService.SetDetailPageAsync(viewModelType, navigationParam);
+```
+
+**2. Navigate from the current Detail page.** This is needed when the Detail page itself needs to navigate further.
+
+ Usage:
+```csharp
+await _navigationService.NavigateToAsync<ViewModelType>(navigationParam);
+```
 
 
 
+-----------
 DTO
 -----------
 A DTO is basically a Data Transfer Object. Not to be confused with Model. These are basically dedicated for data transfer with the backend only, not to be used in anything else. Can refer to [this](https://stackoverflow.com/questions/3853749/what-is-the-difference-between-an-mvc-model-object-a-domain-object-and-a-dto), 
