@@ -29,3 +29,7 @@ Main advantages:
 3. Easily format log string
 4. Easily change logging medium, i.e. Console, Text file, etc.
 5. Simple to use
+
+DTO
+-----------
+A DTO is basically a Data Transfer Object. Not to be confused with Model. These are basically dedicated for data transfer with the backend only, not to be used in anything else. Can refer to [this](https://stackoverflow.com/questions/3853749/what-is-the-difference-between-an-mvc-model-object-a-domain-object-and-a-dto), 
