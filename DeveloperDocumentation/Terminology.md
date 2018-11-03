@@ -1,4 +1,4 @@
 Page terminologies
 --------------
 
-[[Images/MasterDetailPagelabel.png]]
+[[MasterDetailPagelabel.png]]
