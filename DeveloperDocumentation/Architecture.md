@@ -10,25 +10,63 @@ To use an IoC container:
 2. Specify lifetime
 3. Resolve
 
+-----------------
 ViewModelLocator
 -----------
-The ViewModelLocator is to allow design time evaluation of the **ViewModel** while still allowing constructor injection of the **ViewModel**. 
+The ViewModelLocator is to allow design time evaluation of the ViewModel while still allowing constructor injection of the ViewModel. 
 
-The ViewModelLocator will and should be called whenever a **Page** is created. This is done through binding the **BindingContext** of the **Page** to the appropriate **ViewModel** exposed by the ViewModelLocator. This will result in the creation of the appropriate ViewModel along with the Page.
+### **Sample usage**
+XAML:
+```xml
+<ContentPage xmlns="http://xamarin.com/schemas/2014/forms"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="NottCS.Views.MenuPage"
+             BindingContext="{Binding Source={StaticResource Locator}, Path=Menu}"
+             Title="Menu">
+```
+ViewModelLocator class:
+1. Register the type with the container and specify the lifetime
+```csharp
+builder.RegisterType<MenuViewModel>().InstancePerDependency();
+```
+
+2. Expose the property to be binded
+```csharp
+public MenuViewModel Menu => _container.Resolve<MenuViewModel>();
+```
 
 The constructor injection is done through the use of the [IoC Container](#ioc-container). 
 
+---------------
 Logging
 ----------
-The logging is done through the use of log4net, which is a highly popular library in .NET for logging.
+The logging is done through the use of NLog.
 
 Main advantages:
-
 1. Can specify logging levels
 2. Easily include timestamp of log
-3. Easily format log string
+3. Easily format log string to include more information like callsite
 4. Easily change logging medium, i.e. Console, Text file, etc.
-5. Simple to use
+
+NLog setup found under App.xaml.cs under SetupNLog() function. (Updated as of 3 Nov 2018)
+
+Sample usage:
+```csharp
+private readonly ILogger<MainViewModel> _logger;
+public MainViewModel(ILogger<MainViewModel> logger)
+{
+    _logger = logger;
+    logger.LogInformation("MainViewModel created");
+}
+```
+-----------------
+Navigation Service
+-----------
+Since this application has been updated to use a drawer style, there are 2 ways for navigation to happen.
+
+1. Replace the  
+
+
 
 DTO
 -----------
