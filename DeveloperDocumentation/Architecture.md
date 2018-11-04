@@ -1,16 +1,45 @@
 This document serve to explain some stuff
 
 # Table of Contents
+1. [Creating A Service](#creating-a-service)
 1. [IoC Container](#ioc-container)
 2. [ViewModelLocator](#viewmodellocator)
 3. [Logging](#logging)
 4. [Navigation Service](#navigation-service)
-5. [DTO](#dto)
+5. [Login Service](#login-service)
+6. [DTO](#dto)
 
+--------------
 
+# Creating A Service
+This aims to illustrate the thought process when creating a service.
 
-IoC Container
-------------- 
+### **Single responsibility principle**
+
+1. What is this service supposed to do
+2. From a user perspective, what are the functions that it should have
+3. When attempting to call stuff from another service (e.g. dialog), think whether it should be this service calling it, or the user of this service calling it.
+
+Based on 1 and 2, it should be possible to generate an interface for this Service, and work from there.
+### **Asynchronous and multithreading**
+
+1. Should the caller be able to determine if the method runs in the background? Or should it always be in the background?
+
+2. Note that asynchronous methods cannot take parameters by reference
+
+### **Testing**
+
+* How do I make sure each method does what it says it is supposed to do?
+
+    1. Think from the user perspective
+    2. In the test cases put what is the expected input and what is the expected output
+* What happens if my service deals with UI?
+
+    1. Try your best to separate things that deal with UI and things that does not
+    2. Test the stuff that does not deal with UI
+
+---------
+# IoC Container
 The IoC container used in this project is AutoFac, selected due to ease of use, as well as good documentation and multiple examples of people using it on their Xamarin project.
 
 To use an IoC container:
@@ -20,8 +49,8 @@ To use an IoC container:
 3. Resolve
 
 -----------------
-ViewModelLocator
------------
+# ViewModelLocator
+
 The ViewModelLocator is to allow design time evaluation of the ViewModel while still allowing constructor injection of the ViewModel. 
 
 ### **Sample usage**
@@ -47,8 +76,8 @@ public MenuViewModel Menu => _container.Resolve<MenuViewModel>();
 The constructor injection is done through the use of the [IoC Container](#ioc-container). 
 
 ---------------
-Logging
-----------
+# Logging
+
 The logging is done through the use of NLog.
 
 Main advantages:
@@ -69,8 +98,8 @@ public MainViewModel(ILogger<MainViewModel> logger)
 }
 ```
 -----------------
-Navigation Service
------------
+# Navigation Service
+
 Since this application has been updated to use a drawer style, there are **2** ways for navigation to happen. Page terminologies illustrated [here](Terminologies)
 
 **1. Replace the Detail page.** This is needed when an item on the Drawer/Menu Page is selected.
@@ -87,9 +116,20 @@ await _navigationService.SetDetailPageAsync(viewModelType, navigationParam);
 await _navigationService.NavigateToAsync<ViewModelType>(navigationParam);
 ```
 
+---------
+# Login Service
+
+The login service uses the MSAL library provided by Microsoft, which is called Microsoft.Identity.Client in NuGet. It is already version 2.3.1 at this time of writing (4 Nov 2018) yet it is still under prerelease.
+
+There is a LoginService wrapper around the MSAL library, due to the complex logic needed to complete the login as well as providing custom logic, i.e. checking domain to be nottingham.edu.my.
+
+Note that an exception will be thrown whenever there is a failure to login, it is up to the UI to handle such exceptions.
+
+On successful login, a token will be returned, which should be used in the RestService for communication with the backend.
 
 
------------
-DTO
------------
-A DTO is basically a Data Transfer Object. Not to be confused with Model. These are basically dedicated for data transfer with the backend only, not to be used in anything else. Can refer to [this](https://stackoverflow.com/questions/3853749/what-is-the-difference-between-an-mvc-model-object-a-domain-object-and-a-dto), 
+
+<!-- ----------- -->
+<!-- # DTO
+
+A DTO is basically a Data Transfer Object. Not to be confused with Model. These are basically dedicated for data transfer with the backend only, not to be used in anything else. Can refer to [this](https://stackoverflow.com/questions/3853749/what-is-the-difference-between-an-mvc-model-object-a-domain-object-and-a-dto),  -->
