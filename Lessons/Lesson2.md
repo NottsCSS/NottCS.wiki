@@ -1,5 +1,3 @@
-SADSD
-
 # Basic Object Oriented Programming
 Some keywords to understand
 * Constructor
