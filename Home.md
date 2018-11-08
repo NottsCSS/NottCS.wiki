@@ -1,9 +1,12 @@
 Welcome to the NottCS wiki!
 
+# Lessons
 
+[Lesson2](Lesson2)
+
+# Developer Documentation
 [Project Architecture](Architecture)
 
-Standards to be followed when working on this project:
 [Standards](Standards)
 
-[Terminologies](#Terminologies)
+[Terminologies](Terminologies)
