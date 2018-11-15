@@ -259,7 +259,18 @@ namespace ConsoleApp1.NewFolder
 {
     class MainPage
     {
+        public string Title = "Page Title";
+        public void SetTitle(string s)
+        {
+            Title = s;
+        }
+        protected string Name = "Some Name";
+        private string Something = "Something else";
 
+        public string GetSomething()
+        {
+            return Something;
+        }
     }
 }
 ```
@@ -273,7 +284,16 @@ namespace ConsoleApp1.NewFolder
 {
     class SubPage : MainPage
     {
+        public string Content = "Some Content";
+        public void SetContent(string s)
+        {
+            Content = s;
+        }
 
+        public string GetName()
+        {
+            return Name;
+        }
     }
 }
 ```
@@ -289,13 +309,40 @@ namespace ConsoleApp1
     {
         static void Main(string[] args)
         {
+            MainPage Page1 = new MainPage();
+            SubPage Page2 = new SubPage();
+            Debug.WriteLine(Page1.GetSomething());
+            Debug.WriteLine(Page2.GetSomething());
+            Debug.WriteLine(Page2.GetName());
+
+
+            SubPage Page3 = new SubPage();
+            MainPage TruncatedPage = Page3;
 
         }
     }
 }
 ```
 
+After running the code, you will see that ```Page2.GetSomething()``` will also return you the same value as in ```Page1.GetSomething()``` even though there is no GetSomething() function in SubPage. 
 
+The next thing you will notice is even though SubPage doesn't have string Name created, you still can access the value of Name from MainPage.
+
+All of these is done through inheritance. SubPage inherited most of the stuff from MainPage. Why most but not all?
+
+This is because private field/method is not inherited from its parent/base/super class.
+Here is the error you will get if you try to access the value of private field of MainPage from SubPage:
+
+![Private](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/Private1.png "Private")
+
+Protected is inherited from the parent/base/super class, in this case MainPage. However, you cannot directly access from the object created from the sub class, SubPage.
+Here is the error you will get if you try to access the value of protected field inherited from MainPage through SubPage:
+
+![Protected](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/Protected.png "Protected")
+
+Even though SubPage is inherited from MainPage, you still cannot access the field created in SubPage from the object of MainPage. Here is the error you will get if you do so:
+
+![Inherited](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/Inherited.png "Inherited")
 
 
 
