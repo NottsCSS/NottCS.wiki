@@ -210,7 +210,7 @@ public MainPage()
     BindingContext = new MainViewModel();
 }
 ```
-For MainPage, the class resides in 2 part, 1 part in the .xaml and 1 part in the .cs file, they both are the same thing. Although they seem different, just know that the .xaml file will be compiled into the same intermediate language that the .cs file will be compiled into. This also means that any variable you declare in the xaml file can be accessed in the .cs file and vice versa.
+MainPage is a partial class because the definition of the class is split into 2 parts, 1 part in the .xaml and 1 part in the .cs file. Although they seem different and intuitively they can't combine, just know that the .xaml file will be compiled into the same intermediate language that the .cs file will be compiled into, and this is how the .xaml and .cs file is combined into 1. This also means that any variable you declare in the xaml file can be accessed in the .cs file and vice versa.
 
 To access UI element in the .cs file:
 .xaml part
