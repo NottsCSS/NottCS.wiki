@@ -118,7 +118,7 @@ namespace ConsoleApp1
 Now, run the program. You will notice the program runs and instantly closes. This is because there is not a stopping point for the program the stop running.
 
 Add a breakpoint as the image shown:
-![Break Point](https://github.com/NottsCSS/NottCS/tree/WikiImage/WikiImages/BreakPoint.png "Break Point")
+![Break Point](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/BreakPoint.png "Break Point")
 
 After the 2 SetTitle Line, you will find that both the Title of Page1 and Page2 are different
 .
@@ -243,7 +243,7 @@ After running the code, you will see that the value from the static variable Dis
 Second, you can also access the static method by just ```MainPage.WriteLine("<Insert anything here>")```.
 
 If you were to try to access the static method, WriteLine through the object, the error below will be throwned
-![Static](https://github.com/NottsCSS/NottCS/tree/WikiImage/WikiImages/Static.png "Static")
+![Static](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/Static.png "Static")
 
 # Inheritance and Access Modifier
 
