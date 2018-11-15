@@ -6,6 +6,7 @@ References for Lesson 2 including examples:
 3. [Introdurction to static keyword](#-Introduction-to-static)
 4. [Inheritance and Access Modifier (public, protected, private)](#-Inheritance-and-Access-Modifier)
 5. [Virtual Keyword](#-Virtual-Keyword)
+6. [Summary](#Summary)
 
 # Introduction to Class
 A class is a template that you as a programmer create for 
@@ -369,7 +370,7 @@ To Be Added
 
 
 
-
+# Summary
 Today's lesson summary:
 
 1) Create class 
