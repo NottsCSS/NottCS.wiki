@@ -27,7 +27,7 @@ This one pretty much learn by experience. A lot of domain specific knowledge, on
 # MVVM
 Stands for Model-View-ViewModel
 
-It is a software architectural pattern, to separate UI logic from business logic. Good to understand the basic principles of software architecture, applicable to all big software projects.
+It is a software architectural pattern, to separate UI logic from business logic. Good to understand the basic principles of software architecture, applicable to all big software projects. Sounds easy but it is extremely difficult to resolve edge cases and still remain clean on architecture.
 
 ### **Summary**
 * Model - pretty much plain data store (like the Item class)
@@ -39,13 +39,14 @@ Avoid any code in the .xaml.cs file as far as possible. Even if there is any, ma
 
 # Unit testing
 
-Isolating a piece of code and test it
-Very similar to programming challenge
+Isolating a piece of code and test it.
+
+Very similar to programming challenge:
 1) give some input
 2) run the function
 3) determine if output is expected
 
-Main challenges:
+## Main challenges:
 
 ### 1) Isolating a piece of code
 
@@ -60,3 +61,27 @@ This will result in very fragile tests, minor changes in code will result in cha
 
 
 
+# Tasks for learning
+
+### Basic XAML + ViewModel
+
+1) Create a basic Xamarin.Forms app
+2) Edit the MainPage.xaml as you see fit
+3) Create a MainViewModel.cs and bind the data of MainPage to MainViewModel
+4) Add buttons in MainPage, bind to Commands in MainViewModel, which wraps around some function inside MainViewModel. 
+
+Example command:
+```csharp
+public ICommand Button1Command => new Command(Function1);
+private void Function1(){
+    Debug.WriteLine("Function1 called");
+    Content += " A"; //assumes you have already binded Content, also note that if you did not implement INotifyPropertyChanged correctly your View will not update even as Content changes
+}
+
+```
+
+5) Test if binding works
+
+### Unit Testing & OOP
+1) Create a Console application
+2) Create some class
