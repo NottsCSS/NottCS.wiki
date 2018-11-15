@@ -97,7 +97,7 @@ Takes up number of pixels according to the specified number
     <RowDefinition Height="100" />
 </Grid.RowDefinitions>
 ```
-In this case 100 pixels will be first allocated to the 3rd row. Then for the remaining space, 25% goes to 1st row, 75% goes to 2nd row
+In this case 100 pixels will be first allocated to the 3rd row. Then for the remaining space, 75% goes to 1st row, 25% goes to 2nd row
 
 ----
 ### **Assigning Child to Cell**
