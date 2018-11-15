@@ -252,4 +252,14 @@ Data binding works now
 
 
 # MVVM Basics
+The Model-View-ViewModel (MVVM) architectural pattern was invented with XAML in mind. The pattern enforces a separation between three software layers.
 
+1) the XAML user interface, called the View
+2) Underlying data model, called the Model
+3) An intermediary between the View and the Model, called the ViewModel
+
+The View and the ViewModel are often connected through data bindings defined in the XAML file. The BindingContext for the View is usually an instance of the ViewModel
+
+Note that there is also another very important layer, called **Services**. This is where most of the logic is handled, such as sending data to server or reading data from server.
+
+In a very pure MVVM context, the ViewModel is only in charge of handling any data that directly deals with the UI, it has no responsibility on anything else, such as data processing. Moreover, in this context, it is necessary for the ViewModel to be able to run in a headless mode (i.e. without UI), such that UI logic can be tested without wasting time launching UI.
