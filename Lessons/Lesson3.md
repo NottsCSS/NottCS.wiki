@@ -17,6 +17,7 @@ Select Cross-Platform
 Select Mobile App(Xamarin.Forms)
 ![image](https://user-images.githubusercontent.com/22704923/48537794-946f1080-e8ed-11e8-8800-f81ecde1eb91.png)
 
+Note: In case you cannot see Xamarin.Forms option you can go Visual Studio Installer and install .NET Mobile Development
 
 You should see something like this in Solution Explorer.
 
