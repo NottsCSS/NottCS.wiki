@@ -96,5 +96,50 @@ Special case: Multiple rows/columns with **\***
 ```
 In this case 100 pixels will be first allocated to the 3rd row. Then for the remaining space, 25% goes to 1st row, 75% goes to 2nd row
 
+## Practice
+Design something like this using grid
+
+![image](https://user-images.githubusercontent.com/22704923/48545945-04879180-e902-11e8-9c97-b5a0a94ffcfb.png)
+
 
 # Data Binding
+
+## 1. Add a new class
+![image](https://user-images.githubusercontent.com/22704923/48544781-567ae800-e8ff-11e8-8991-14d5262d9b08.png)
+
+Name it MainViewModel
+
+![image](https://user-images.githubusercontent.com/22704923/48544837-73afb680-e8ff-11e8-8712-5f7c37012bcf.png)
+
+## 2. Edit the class
+
+i) Make the class public
+
+ii) Add a few public [properties](https://docs.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/properties)
+
+```csharp
+public class MainViewModel
+{
+    public string Name { get; set; }
+    public string StudentId { get; set; }
+    public string Email { get; set; }
+}
+```
+
+Note: It has to be properties for the binding to work, property has the "get set" while fields don't
+
+
+## 3. Instantiate the class
+Go to MainPage.xaml.cs
+
+In the constructor of MainPage, instantiate a MainViewModel object, and assign it to the BindingContext property
+
+```csharp        
+public MainPage()
+{
+    InitializeComponent();
+    BindingContext = new MainViewModel();
+}
+```
+
+## 4. Bind the property from the XAML code
