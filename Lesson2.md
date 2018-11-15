@@ -12,7 +12,7 @@ A class is a template that you as a programmer create for
 
 Go to File -> New -> Project and select Console App under Visual C# section.
 #### Program.cs
-```
+```csharp
 using System;
 
 namespace ConsoleApp1
@@ -30,7 +30,7 @@ Now right click the ConsoleApp1 (Or whatever name you gave when you create the p
 
 Next, right click on the folder that you've created, Add -> Class... and name it whatever you want. (In my case I name it as MainPage)
 #### MainPage.cs
-```
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -48,7 +48,7 @@ Now add fields/methods in the class.
 
 Don't worry about "public" for now, it will be explained later on.
 #### MainPage.cs
-```
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -81,7 +81,7 @@ Now press ctrl + ., and choose "Import missing references in file" from the drop
 
 
 #### Program.cs
-```
+```csharp
 using System;
 using ConsoleApp1.NewFolder;
 
@@ -130,7 +130,7 @@ By changing the Title of Page1, only the Title of Page1 will be changed and vice
 
 Now, go to your MainPage class, and change to as follows:
 #### MainPage.cs
-```
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -167,7 +167,7 @@ namespace ConsoleApp1.NewFolder
 ```
 
 #### Program.cs
-```
+```csharp
 using System;
 using ConsoleApp1.NewFolder;
 
@@ -199,7 +199,7 @@ Sometime we don't need to depend on an object to perform certain task *Recall Co
 Yes, Console itself is a class, however there is no point in creating an object of Console in order to print something in the console.
 We will demo the usage of static as below:
 #### MainPage.cs
-```
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -220,7 +220,7 @@ namespace ConsoleApp1.NewFolder
 ```
 
 #### Program.cs
-```
+```csharp
 using System;
 using ConsoleApp1.NewFolder;
 
@@ -250,7 +250,7 @@ If you were to try to access the static method, WriteLine through the object, th
 Now, add a new class in the same folder as MainPage.cs and call it whatever you want. (I will be using SubPage.cs here)
 
 #### MainPage.cs
-```
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -264,7 +264,7 @@ namespace ConsoleApp1.NewFolder
 }
 ```
 #### SubPage.cs
-```
+```csharp
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -279,7 +279,7 @@ namespace ConsoleApp1.NewFolder
 ```
 Notice the ":" between SubPage and MainPage. It means that the SubPage **Is A** MainPage aka, inherited from MainPage
 #### Program.cs
-```
+```csharp
 using System;
 using ConsoleApp1.NewFolder;
 
@@ -315,6 +315,12 @@ namespace ConsoleApp1
 
 
 # Virtual Keyword
+
+To Be Added
+
+
+
+
 
 
 Today's lesson summary:
