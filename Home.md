@@ -1,10 +1,11 @@
 Welcome to the NottCS wiki!
 
 # Lessons
+[Lesson 1 - Basic git and basic C#](Lesson1)
 
-[Lesson 1](Lesson1)
+[Lesson 2 - Basic object oriented programming](Lesson2)
 
-[Lesson 2](Lesson2)
+[Lesson 3 - Basic XAML and Xamarin.Forms overview](Lesson3)
 
 # Developer Documentation
 [Project Architecture](Architecture)

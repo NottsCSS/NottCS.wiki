@@ -1,6 +1,10 @@
+# Lessons
+[Lesson 1](Lesson1)
+[Lesson 2](Lesson2)
+[Lesson 3](Lesson3)
 
-Developer Zone
------------
+# Developer Zone
+
 [Project Architecture](Architecture)
 
 [Standards](Standards)
