@@ -113,7 +113,7 @@ XAML uses 0 indexing, meaning the example below is assigned to the cell in row 2
 Design something like this using grid
 
 ![image](https://user-images.githubusercontent.com/22704923/48545945-04879180-e902-11e8-9c97-b5a0a94ffcfb.png)
-<!-- 
+
 ```xml
 <Grid>
     <Grid.RowDefinitions>
@@ -164,7 +164,7 @@ Design something like this using grid
             VerticalOptions="End"
             Text="Submit" />
 </Grid>
-``` -->
+```
 
 # Data Binding
 Data binding basically binds the UI with some data storage class, in this case normally the ViewModel. This allows us to completely separate the data from the UI. We can also separate a lot of UI logic from the UI itself, such as the function that is ran when a button is clicked. 
