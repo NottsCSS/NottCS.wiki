@@ -167,6 +167,11 @@ Design something like this using grid
 ``` -->
 
 # Data Binding
+Data binding basically binds the UI with some data storage class, in this case normally the ViewModel. This allows us to completely separate the data from the UI. We can also separate a lot of UI logic from the UI itself, such as the function that is ran when a button is clicked. 
+
+Through this, because most of our data and logic no longer relies on the UI, we can easily swap out the UI display, and we can easily test most of our logic without a UI. With the use of automated testing, we can save a lot of time testing the UI logic.
+
+Moreover it also makes code management simple, as the person in charge of UI styling doesn't need to care anything about where each data goes and so on.
 
 ## 1. Add a new class
 ![image](https://user-images.githubusercontent.com/22704923/48544781-567ae800-e8ff-11e8-8991-14d5262d9b08.png)
