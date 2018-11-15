@@ -316,9 +316,10 @@ namespace ConsoleApp1
             Debug.WriteLine(Page2.GetSomething());
             Debug.WriteLine(Page2.GetName());
 
-
+            //Demo of truncation when assigning sub class object to base class object.
             SubPage Page3 = new SubPage();
-            MainPage TruncatedPage = Page3;
+            MainPage TruncatedPage = Page3; 
+            //You can do this too but TrucatedPage will only have fields/methods from the class MainPage even though TruncatedPage is an object of Page3 because they have been truncated when it is assigned.
 
         }
     }
@@ -345,8 +346,9 @@ Even though SubPage is inherited from MainPage, you still cannot access the fiel
 
 ![Inherited](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/Inherited.png "Inherited")
 
+Error when you try to access truncated field/method:
 
-
+![Truncated](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/Truncated.png "Truncated")
 
 
 
