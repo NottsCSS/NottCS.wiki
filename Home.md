@@ -2,7 +2,8 @@ Welcome to the NottCS wiki!
 
 # Lessons
 
-[Lesson2](Lesson2A)
+[Lesson 1](Lesson1)
+[Lesson 2](Lesson2)
 
 # Developer Documentation
 [Project Architecture](Architecture)
