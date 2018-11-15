@@ -1,62 +1,23 @@
+Today's lesson summary:
+
+
 # Basic Object Oriented Programming
-Some keywords to understand
-* Constructor
-* Encapsulation
-* Property, Automatic property
-* Static
-* Access Modifier (public, protected, private)
-* Inheritance
-* Polymorphism
-* Virtual & Override
-* Interface
 
-This one can be learnt through reading book or any common online resource. This knowledge applicable throughout many programming fields, good to know even if not for this project.
+## Class
+Formally, a class is a user-defined type that is composed of field data (often called member
+variables, e.g. double, string, bool, etc.) and members that operate on this data (such as constructors, properties, methods, events,
+and so forth, i.e. functions). Collectively, the set of field data represents the “state” of a class instance (otherwise
+known as an object).
 
-# XAML
-XML-like UI styling, makes creating UI easy.
+1) Create class
+2) Create fields, e.g. public string Title
+3) Create methods, e.g. public void SetTitle(string s)
+4) Create multiple constructors
+5) Create static field and methods
+e.g. public static string Name;
+public static string WriteLine(string s)
+* Static method is something like Console.WriteLine
 
-Most commonly used:
-* StackLayout
-* Grid
-* Label
-* Entry
-* Button
-
-This one pretty much learn by experience. A lot of domain specific knowledge, only 30-40% of things learnt here are applicable elsewhere.
-
-# MVVM
-Stands for Model-View-ViewModel
-
-It is a software architectural pattern, to separate UI logic from business logic. Good to understand the basic principles of software architecture, applicable to all big software projects.
-
-### **Summary**
-* Model - pretty much plain data store (like the Item class)
-* View - pretty much all XAML
-* ViewModel - the data source of the xaml
-* Service - this is where most of the business logic reside, i.e. getting data from server and filtering, navigation, login, notifications, etc.
-
-Avoid any code in the .xaml.cs file as far as possible. Even if there is any, make sure it only handles UI, no logic
-
-# Unit testing
-
-Isolating a piece of code and test it
-Very similar to programming challenge
-1) give some input
-2) run the function
-3) determine if output is expected
-
-Main challenges:
-
-### 1) Isolating a piece of code
-
-Usually most code will rely on something else too
-e.g. your data processing also involves writing to a log file for error tracking, how can you test only the data processing part?
-
-### 2) Too specific testing
-
-Overtesting. Start to test for implementation, such as verifying that Service1.Function1 has been called once, Service1.Function2 has been called once, and Service1.Function3 is never called.
-
-This will result in very fragile tests, minor changes in code will result in changing many tests to pass.
-
-
-
+6) inheritance
+7) access modifier (public, protected, private)
+8) virtual functions
