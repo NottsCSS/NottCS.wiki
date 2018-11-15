@@ -4,7 +4,8 @@
 2. [Basic XAML](basic-xaml)
     * [Tips](tips)
     * [Examples](examples)
-5. [Data Binding](data-binding)
+3. [Data Binding](data-binding)
+4. [MVVM Basics](mvvm-basics)
 
 
 
@@ -76,7 +77,8 @@ Example of a 3x3 Grid
     ...
 </Grid>
 ```
-### Height/Width Definitions
+### **Height/Width Definitions**
+----
 ### **1. Auto**
 Resizes based on child element in the row/column, i.e. if child element is 60px wide then the row will be 60px wide
 
@@ -85,8 +87,8 @@ Takes up the rest of the space in the row/column
 ### **3. &lt;Some number&gt;**
 Takes up number of pixels according to the specified number
 
---------
-Special case: Multiple rows/columns with **\***
+------
+### **Special case: Multiple rows/columns with &ast;**
 ```XML
 <Grid.RowDefinitions>
     <RowDefinition Height="3*" />
@@ -96,11 +98,72 @@ Special case: Multiple rows/columns with **\***
 ```
 In this case 100 pixels will be first allocated to the 3rd row. Then for the remaining space, 25% goes to 1st row, 75% goes to 2nd row
 
+----
+### **Assigning Child to Cell**
+XAML uses 0 indexing, meaning the example below is assigned to the cell in row 2 column 2.
+```XML
+<Entry Grid.Row="1" Grid.Column="1"
+        Text="{Binding StudentId}"/>
+```
+
+
+-----
 ## Practice
 Design something like this using grid
 
 ![image](https://user-images.githubusercontent.com/22704923/48545945-04879180-e902-11e8-9c97-b5a0a94ffcfb.png)
+<!-- 
+```xml
+<Grid>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="50" />
+        <RowDefinition Height="50" />
+        <RowDefinition Height="50" />
+        <RowDefinition Height="*" />
+    </Grid.RowDefinitions>
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="100" />
+        <ColumnDefinition Width="*" />
+    </Grid.ColumnDefinitions>
 
+    <Label Grid.Row="0"
+            Grid.Column="0"
+            Text="Name" 
+            Margin="5"
+            HorizontalTextAlignment="End"
+            HorizontalOptions="Center"
+            VerticalTextAlignment="Center" />
+
+    <Entry Grid.Row="0" Grid.Column="1"
+            Text="{Binding Name}"/>
+
+    <Label Grid.Row="1"
+            Grid.Column="0"
+            Text="Student ID" 
+            Margin="5"
+            HorizontalTextAlignment="End"
+            HorizontalOptions="Center"
+            VerticalTextAlignment="Center" />
+    <Entry Grid.Row="1" Grid.Column="1"
+            Text="{Binding StudentId}"/>
+
+    <Label Grid.Row="2"
+            Grid.Column="0"
+            Text="Email" 
+            Margin="5"
+            HorizontalTextAlignment="End"
+            HorizontalOptions="Center"
+            VerticalTextAlignment="Center" />
+    <Entry Grid.Row="2" Grid.Column="1"
+            Text="{Binding Email}" />
+
+    <Button Grid.Row="3"
+            Grid.Column="0"
+            Grid.ColumnSpan="2"
+            VerticalOptions="End"
+            Text="Submit" />
+</Grid>
+``` -->
 
 # Data Binding
 
@@ -143,3 +206,60 @@ public MainPage()
 ```
 
 ## 4. Bind the property from the XAML code
+```xml
+<Entry Grid.Row="0" Grid.Column="1"
+       Text="{Binding Name}"/>
+```
+
+## 5. Create a function to print the data
+In MainViewModel.cs
+Add a function to print data
+e.g.
+```csharp
+private void Print()
+{
+    Debug.WriteLine($"Name: {Name}");
+    Debug.WriteLine($"StudentId: {StudentId}");
+    Debug.WriteLine($"Email: {Email}");
+}
+```
+
+## 6. Create a wrapper for this function
+This is called a Command, can be used to bind to a button. You cannot bind a function to a button.
+Also in MainViewModel.cs
+```csharp
+public ICommand ClickCommand {
+    get { return new Xamarin.Forms.Command(Print); }
+}
+```
+## 7. Bind this function to the button
+```XML
+<Button Text="Submit" 
+        Command="{Binding ClickCommand}"/>
+```
+
+## 8. Run the application in Debug mode
+For an android app that looks like this
+
+![image](https://user-images.githubusercontent.com/22704923/48547988-c771ce00-e906-11e8-93dd-593de89af279.png)
+
+Press the submit button.
+
+Open the output window
+![image](https://user-images.githubusercontent.com/22704923/48548033-ea9c7d80-e906-11e8-8dcd-8ca6ecf00215.png)
+
+Data binding works now
+
+
+# MVVM Basics
+The Model-View-ViewModel (MVVM) architectural pattern was invented with XAML in mind. The pattern enforces a separation between three software layers.
+
+1) the XAML user interface, called the View
+2) Underlying data model, called the Model
+3) An intermediary between the View and the Model, called the ViewModel
+
+The View and the ViewModel are often connected through data bindings defined in the XAML file. The BindingContext for the View is usually an instance of the ViewModel
+
+Note that there is also another very important layer, called **Services**. This is where most of the logic is handled, such as sending data to server or reading data from server.
+
+In a very pure MVVM context, the ViewModel is only in charge of handling any data that directly deals with the UI, it has no responsibility on anything else, such as data processing. Moreover, in this context, it is necessary for the ViewModel to be able to run in a headless mode (i.e. without UI), such that UI logic can be tested without wasting time launching UI.
