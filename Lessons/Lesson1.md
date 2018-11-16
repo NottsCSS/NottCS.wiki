@@ -1,8 +1,8 @@
 # Table of Contents
 
-1.[Basic git](Basic-Git)
+1.[Basic git](#-Basic-Git)
 
-2.[Basic C#](Basic-C#)
+2.[Basic C#](#-Basic-C#)
 
 
 
