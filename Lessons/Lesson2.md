@@ -3,9 +3,9 @@ References for Lesson 2 including examples:
 # Table Of Content
 1. [Introduction to Class](#Introduction-to-Class)
 2. [Introduction of multiple constructors (Also known as function/constructor overloading)](#Introduction-of-multiple-constructors)
-3. [Introdurction to static keyword](#-Introduction-to-static)
-4. [Inheritance and Access Modifier (public, protected, private)](#-Inheritance-and-Access-Modifier)
-5. [Virtual Keyword](#-Virtual-Keyword)
+3. [Introdurction to static keyword](#Introduction-to-static)
+4. [Inheritance and Access Modifier (public, protected, private)](#Inheritance-and-Access-Modifier)
+5. [Virtual Keyword](#Virtual-Keyword)
 6. [Summary](#Summary)
 
 # Introduction to Class
