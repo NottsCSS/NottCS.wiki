@@ -1,8 +1,8 @@
 # Table of Contents
 
-1.[Basic git](#Basic-Git)
+1.[Basic git](Basic-Git)
 
-2.[Basic C#](#Basic-CSharp)
+2.[Basic C#](Basic-C#)
 
 
 
@@ -20,7 +20,7 @@ then, type "git clone <*your github repo web address*>"
 
 ![image](https://user-images.githubusercontent.com/34445122/48549326-6d730780-e90a-11e8-8b88-e4133770fd08.png)
 
-# Basic CSharp
+# Basic C#
 
 ## System Data Types and Corresponding C# Keywords
 
@@ -66,7 +66,7 @@ Console.WriteLine(i);
 }
 ```
 
-##The while and do/while Looping Constructs
+## The while and do/while Looping Constructs
 
 The while looping construct is useful should you want to excecute the block of statements untul some terminating condition has been reached.
 
@@ -151,4 +151,8 @@ To be added soon :)
 
 # Further Reading
 
-1. [C# and the .Net 4.6 Framework](https://goo.gl/19dvEW)
+1. <a href="https://services.github.com/on-demand/downloads/github-git-cheat-sheet.pdf" target="_blank">Git Cheat Sheet</a>
+
+2. <a href="https://goo.gl/19dvEW" target="_blank">C# and the .Net 4.6 Framework</a>
+
+3. <a href="com/en-us/visualstudio/debugger/getting-started-with-the-debugger?view=vs-2017" target="_blank">Tutorial: Learn to debug using Visual Studio</a>
