@@ -182,9 +182,6 @@ namespace ConsoleApp1
             var Page2 = new MainPage("Page2");
             Console.WriteLine(Page1.Title);//Displaying the value of Title for Page1
             Console.WriteLine(Page2.Title);//Displaying the value of Title for Page2
-
-
-
         }
     }
 }
