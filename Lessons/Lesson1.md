@@ -2,7 +2,7 @@
 
 1.[Basic git](#Basic-Git)
 
-2.[Basic C#](#Basic-C#)
+2.[Basic C#](#Basic-CSharp)
 
 
 
@@ -20,7 +20,7 @@ then, type "git clone <*your github repo web address*>"
 
 ![image](https://user-images.githubusercontent.com/34445122/48549326-6d730780-e90a-11e8-8b88-e4133770fd08.png)
 
-# Basic C#
+# Basic CSharp
 
 ## System Data Types and Corresponding C# Keywords
 
