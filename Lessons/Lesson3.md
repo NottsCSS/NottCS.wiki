@@ -118,11 +118,11 @@ Design something like this using grid
 When doing the exercise, you will find that vistual studio will actually given you some suggestion on what to auto-complete. Here is an example of what I'm talking about:
 ![image](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/Suggestion.png)
 
-You can read up on every single of the element/property that XamarinForms provide the <a href="https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/" target="_blank">XamarinForms Documentations</a>
+You can read up on every single of the element/property that XamarinForms provide in the <a href="https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/" target="_blank">XamarinForms Documentations</a>
 
 The documentation shows both the implementation of the UI element in XAML and C#.
 
-###This is the solution
+### This is the solution
 ```xml
 <Grid>
     <Grid.RowDefinitions>
