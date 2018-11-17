@@ -4,8 +4,6 @@
 
 2.[Basic C#](Basic-C#)
 
-
-
 # Basic Git 
 
 To clone a repo in GitHub:
@@ -140,19 +138,27 @@ break;
 }
 ```
 
-
 **Note** 
  C# demands that each case (including *default*) that contains executable statements have a terminating *break* or *goto* to avoid fall-through
 
 # Breakpoint
 
-To be added soon :) 
+Breakpoints are most commonly used to interrupt a running program immediately before the execution of a programmer-specified instruction. This is often referred to as an *instruction breakpoint*.
 
+Other kinds of conditions can also be used, such as the reading, writing, or modification of a specific location in an area of memory. This is often referred to as a *conditional breakpoint*, a *data breakpoint*, or a *watchpoint*.
+
+Breakpoints can also be used to interrupt execution at a particular time, upon a keystroke etc.
+
+![image](https://user-images.githubusercontent.com/34445122/48662004-3fcac180-eab6-11e8-9121-4c37b06cdad4.png)
+
+When you debug, execution pauses at the breakpoint, before the code on that line is executed. The breakpoint symbol shows a yellow arrow. At the breakpoint in the following example above, the value of *testInt* is still 1.
 
 # Further Reading
 
-1. <a href="https://services.github.com/on-demand/downloads/github-git-cheat-sheet.pdf" target="_blank">Git Cheat Sheet</a>
+1. <a href="https://services.github.com/on-demand/downloads/github-git-cheat-sheet.pdf" target="_blank"> Git Cheat Sheet</a>
 
-2. <a href="https://goo.gl/19dvEW" target="_blank">C# and the .Net 4.6 Framework</a>
+2. <a href="https://goo.gl/19dvEW" target="_blank"> C# and the .Net 4.6 Framework</a>
 
-3. <a href="com/en-us/visualstudio/debugger/getting-started-with-the-debugger?view=vs-2017" target="_blank">Tutorial: Learn to debug using Visual Studio</a>
+3. <a href="https://docs.microsoft.com/en-us/visualstudio/debugger/getting-started-with-the-debugger?view=vs-2017" target="_blank"> Tutorial: Learn to debug using Visual Studio</a>
+
+4. <a href="https://docs.microsoft.com/en-us/visualstudio/debugger/using-breakpoints?view=vs-2017" target=" blank"> Use breakpoints in the Visual Studio debugger
