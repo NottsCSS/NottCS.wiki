@@ -1,11 +1,11 @@
 # Table of Contents
 
-1. [Creating a project](creating-a-project)
-2. [Basic XAML](basic-xaml)
-    * [Tips](tips)
-    * [Examples](examples)
-3. [Data Binding](data-binding)
-4. [MVVM Basics](mvvm-basics)
+1. [Creating a project](#creating-a-project)
+2. [Basic XAML](#basic-xaml)
+    * [Tips](#tips)
+    * [Examples](#examples)
+3. [Data Binding](#data-binding)
+4. [MVVM Basics](#mvvm-basics)
 
 
 
