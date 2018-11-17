@@ -103,7 +103,7 @@ class Program
 Now, run the program. You will notice the program runs and instantly closes. This is because there is not a stopping point for the program the stop running.
 
 Add a breakpoint as the image shown:
-![Break Point](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/BreakPoint.png "Break Point")
+![image](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/BreakPoint.png)
 
 After the 2 SetTitle Line, you will find that both the Title of Page1 and Page2 are different
 .
