@@ -1,4 +1,4 @@
-#Table of Contents
+# Table of Contents
 
 1.[Basic git](Basic-Git)
 
@@ -6,7 +6,7 @@
 
 
 
-#Basic Git 
+# Basic Git 
 
 To clone a repo in GitHub:
 
@@ -20,9 +20,9 @@ then, type "git clone <*your github repo web address*>"
 
 ![image](https://user-images.githubusercontent.com/34445122/48549326-6d730780-e90a-11e8-8b88-e4133770fd08.png)
 
-#Basic C#
+# Basic C#
 
-##System Data Types and Corresponding C# Keywords
+## System Data Types and Corresponding C# Keywords
 
 Similar to any programming language, C# defines keywords for fundamental data types, which are used to represent local variables, class data member variables, method return values and parameters.
 
@@ -30,7 +30,7 @@ Below lists each system data type, its range, the corresponding C#keyword and th
 
 ![image](https://user-images.githubusercontent.com/34445122/48551669-289e9f00-e911-11e8-894c-4a65101f2c52.png)
 
-##The for Loop
+## The for Loop
 
 When you need to iterate over a block of code of a fixed number of times, the *for* statement provides a good deal of flexibility. Below it is a sample of the syntax:
 
@@ -66,7 +66,7 @@ Console.WriteLine(i);
 }
 ```
 
-##The while and do/while Looping Constructs
+## The while and do/while Looping Constructs
 
 The while looping construct is useful should you want to excecute the block of statements untul some terminating condition has been reached.
 
@@ -98,7 +98,7 @@ userIsDone = Console.ReadLine();
 }
 ```
 
-##The if/else Statement
+## The if/else Statement
 
 The *if/else statement* in C# operaters only on Boolean expresssions, not ad hoc values such as -1 or 0. Below shows an example of the syntax:
 
@@ -113,7 +113,7 @@ Console.WriteLine("string is greater than 0 characters");
 }
 }
 ```
-##The switch Statement
+## The switch Statement
 
 As in other C-based languages, the *switch* statement allows you to handle the program flow based on a predefined set of choices.
 
@@ -139,10 +139,20 @@ break;
 }
 }
 ```
+
+
 **Note** 
  C# demands that each case (including *default*) that contains executable statements have a terminating *break* or *goto* to avoid fall-through
 
-#Breakpoint
+# Breakpoint
 
 To be added soon :) 
-```
+
+
+# Further Reading
+
+1. <a href="https://services.github.com/on-demand/downloads/github-git-cheat-sheet.pdf" target="_blank">Git Cheat Sheet</a>
+
+2. <a href="https://goo.gl/19dvEW" target="_blank">C# and the .Net 4.6 Framework</a>
+
+3. <a href="com/en-us/visualstudio/debugger/getting-started-with-the-debugger?view=vs-2017" target="_blank">Tutorial: Learn to debug using Visual Studio</a>
