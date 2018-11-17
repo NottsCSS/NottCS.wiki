@@ -50,25 +50,17 @@ Now add fields/methods in the class.
 Don't worry about "public" for now, it will be explained later on.
 #### MainPage.cs
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ConsoleApp1.NewFolder
+class MainPage
 {
-    class MainPage
+    public string Title = ("This is a title");
+    public string Content = ("This is a content"); 
+    public void SetTitle(string S)
     {
-        public string Title = ("This is a title");
-        public string Content = ("This is a content"); 
-
-        public void SetTitle(string S)
-        {
-            Title = S;
-        }
-        public string GetTitle()
-        {
-            return Title;
-        }
+        Title = S;
+    }
+    public string GetTitle()
+    {
+    return Title;
     }
 }
 ```
@@ -83,43 +75,35 @@ Now press ctrl + ., and choose "Import missing references in file" from the drop
 
 #### Program.cs
 ```csharp
-using System;
-using ConsoleApp1.NewFolder;
-
-namespace ConsoleApp1
+class Program
 {
-    class Program
+    static void Main(string[] args)
     {
-        static void Main(string[] args)
-        {
-            var Page1 = new MainPage();
-            MainPage Page2 = new MainPage(); 
-            //Creating two object based on the class MainPage aka the template
-            //Both of them are the same just different way of creating (Check Lesson1 if you don't know what is var)
-            Console.WriteLine(Page1.Title);//Displaying the value of Title
-            Console.WriteLine(Page1.Content);//Displaying the value of Content
-            Console.WriteLine(Page2.Title);//Displaying the value of Title
-            Console.WriteLine(Page2.Content);//Displaying the value of Content
-            //You will notice that both Page1 and Page2 are displaying the same thing.
-            //This is because both of them are created from the same exact template of the class MainPage.
+        var Page1 = new MainPage();
+        MainPage Page2 = new MainPage(); 
+        //Creating two object based on the class MainPage aka the template
+        //Both of them are the same just different way of creating (Check Lesson1 if you don't know what is var)
+        Console.WriteLine(Page1.Title);//Displaying the value of Title
+        Console.WriteLine(Page1.Content);//Displaying the value of Content
+        Console.WriteLine(Page2.Title);//Displaying the value of Title
+        Console.WriteLine(Page2.Content);//Displaying the value of Content
+        //You will notice that both Page1 and Page2 are displaying the same thing.
+        //This is because both of them are created from the same exact template of the class MainPage.
 
-            Page1.SetTitle("New Title for Page1");
-            Page2.SetTitle("New Title for Page2");
-            //A method/function that changes/update the Title value of the object Page1
-            Console.WriteLine(Page1.Title);
-            Console.WriteLine(Page1.GetTitle());
-            //Here, you will find that both of them shows the same value because they are access the same variable/field aka Title. More on it later on when we discuss about public.
-            Console.WriteLine(Page2.Title);
-            
-
-        }
+        Page1.SetTitle("New Title for Page1");
+        Page2.SetTitle("New Title for Page2");
+        //A method/function that changes/update the Title value of the object Page1
+        Console.WriteLine(Page1.Title);
+        Console.WriteLine(Page1.GetTitle());
+        //Here, you will find that both of them shows the same value because they are access the same variable/field aka Title. More on it later on when we discuss about public.
+        Console.WriteLine(Page2.Title);
     }
 }
 ```
 Now, run the program. You will notice the program runs and instantly closes. This is because there is not a stopping point for the program the stop running.
 
 Add a breakpoint as the image shown:
-![Break Point](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/BreakPoint.png "Break Point")
+![image](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/BreakPoint.png)
 
 After the 2 SetTitle Line, you will find that both the Title of Page1 and Page2 are different
 .
@@ -132,57 +116,44 @@ By changing the Title of Page1, only the Title of Page1 will be changed and vice
 Now, go to your MainPage class, and change to as follows:
 #### MainPage.cs
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ConsoleApp1.NewFolder
+class MainPage
 {
-    class MainPage
+    public MainPage()
     {
-        public MainPage()
-        {
-            //This is your default constructor.
-            //Although it is not shown on the example above, your program will always create one no matter what. It is just not visible
-            Console.WriteLine("MainPage Created with default constructor");
-        }
-        public MainPage(string s)
-        {
-            //This is your overloaded constructor/ the other constructor that the program will call when you create a new MainPage object and provide it with a string.
-            Title = s;
-            Console.WriteLine($"MainPage Created with overloaded constructor with the Title as {Title}");
-        }
+        //This is your default constructor.
+        //Although it is not shown on the example above, your program will always create one no matter what. It is just not visible
+        Console.WriteLine("MainPage Created with default constructor");
+    }
+    public MainPage(string s)
+    {
+        //This is your overloaded constructor/ the other constructor that the program will call when you create a new MainPage object and provide it with a string.
+        Title = s;
+        Console.WriteLine($"MainPage Created with overloaded constructor with the Title as {Title}");
+    }
 
 
-        public string Title = ("This is a title");
-        public void SetTitle(string S)
-        {
-            Title = S;
-        }
-        public string GetTitle()
-        {
-            return Title;
-        }
+    public string Title = ("This is a title");
+    public void SetTitle(string S)
+    {
+        Title = S;
+    }
+    public string GetTitle()
+    {
+        return Title;
     }
 }
 ```
 
 #### Program.cs
 ```csharp
-using System;
-using ConsoleApp1.NewFolder;
-
-namespace ConsoleApp1
+class Program
 {
-    class Program
+    static void Main(string[] args)
     {
-        static void Main(string[] args)
-        {
-            var Page1 = new MainPage();
-            var Page2 = new MainPage("Page2");
-            Console.WriteLine(Page1.Title);//Displaying the value of Title for Page1
-            Console.WriteLine(Page2.Title);//Displaying the value of Title for Page2
-        }
+        var Page1 = new MainPage();
+        var Page2 = new MainPage("Page2");
+        Console.WriteLine(Page1.Title);//Displaying the value of Title for Page1
+        Console.WriteLine(Page2.Title);//Displaying the value of Title for Page2
     }
 }
 ```
@@ -198,41 +169,28 @@ Yes, Console itself is a class, however there is no point in creating an object 
 We will demo the usage of static as below:
 #### MainPage.cs
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ConsoleApp1.NewFolder
+class MainPage
 {
-    class MainPage
+    public string Title = "Page";
+    public static string Display = "This is just a demo";
+    public static void WriteLine(string s)
     {
-        public string Title = "Page";
-        public static string Display = "This is just a demo";
-        public static void WriteLine(string s)
-        {
-            Console.WriteLine(s);
-        }
-
+        Console.WriteLine(s);
     }
+
 }
 ```
 
 #### Program.cs
 ```csharp
-using System;
-using ConsoleApp1.NewFolder;
-
-namespace ConsoleApp1
+class Program
 {
-    class Program
+    static void Main(string[] args)
     {
-        static void Main(string[] args)
-        {
-            Console.WriteLine(MainPage.Display); 
-            MainPage.Display = "Some Text";
-            Console.WriteLine(MainPage.Display);
-            MainPage.WriteLine("This is a demo of static method");
-        }
+        Console.WriteLine(MainPage.Display); 
+        MainPage.Display = "Some Text";
+        Console.WriteLine(MainPage.Display);
+        MainPage.WriteLine("This is a demo of static method");
     }
 }
 ```
@@ -249,76 +207,56 @@ Now, add a new class in the same folder as MainPage.cs and call it whatever you 
 
 #### MainPage.cs
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ConsoleApp1.NewFolder
+class MainPage
 {
-    class MainPage
+    public string Title = "Page Title";
+    public void SetTitle(string s)
     {
-        public string Title = "Page Title";
-        public void SetTitle(string s)
-        {
-            Title = s;
-        }
-        protected string Name = "Some Name";
-        private string Something = "Something else";
+        Title = s;
+    }
+    protected string Name = "Some Name";
+    private string Something = "Something else";
 
-        public string GetSomething()
-        {
-            return Something;
-        }
+    public string GetSomething()
+    {
+        return Something;
     }
 }
 ```
 #### SubPage.cs
 ```csharp
-using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace ConsoleApp1.NewFolder
+class SubPage : MainPage
 {
-    class SubPage : MainPage
+    public string Content = "Some Content";
+    public void SetContent(string s)
     {
-        public string Content = "Some Content";
-        public void SetContent(string s)
-        {
-            Content = s;
-        }
+        Content = s;
+    }
 
-        public string GetName()
-        {
-            return Name;
-        }
+    public string GetName()
+    {
+        return Name;
     }
 }
 ```
 Notice the ":" between SubPage and MainPage. It means that the SubPage **Is A** MainPage aka, inherited from MainPage
 #### Program.cs
 ```csharp
-using System;
-using ConsoleApp1.NewFolder;
-
-namespace ConsoleApp1
+class Program
 {
-    class Program
+    static void Main(string[] args)
     {
-        static void Main(string[] args)
-        {
-            MainPage Page1 = new MainPage();
-            SubPage Page2 = new SubPage();
-            Debug.WriteLine(Page1.GetSomething());
-            Debug.WriteLine(Page2.GetSomething());
-            Debug.WriteLine(Page2.GetName());
+        MainPage Page1 = new MainPage();
+        SubPage Page2 = new SubPage();
+        Debug.WriteLine(Page1.GetSomething());
+        Debug.WriteLine(Page2.GetSomething());
+        Debug.WriteLine(Page2.GetName());
 
-            //Demo of truncation when assigning sub class object to base class object.
-            SubPage Page3 = new SubPage();
-            MainPage TruncatedPage = Page3; 
-            //You can do this too but TrucatedPage will only have fields/methods from the class MainPage even though TruncatedPage is an object of Page3 because they have been truncated when it is assigned.
+        //Demo of truncation when assigning sub class object to base class object.
+        SubPage Page3 = new SubPage();
+        MainPage TruncatedPage = Page3; 
+        //You can do this too but TrucatedPage will only have fields/methods from the class MainPage even though TruncatedPage is an object of Page3 because they have been truncated when it is assigned.
 
-        }
     }
 }
 ```

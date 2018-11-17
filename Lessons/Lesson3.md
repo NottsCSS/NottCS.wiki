@@ -1,11 +1,11 @@
 # Table of Contents
 
-1. [Creating a project](creating-a-project)
-2. [Basic XAML](basic-xaml)
-    * [Tips](tips)
-    * [Examples](examples)
-3. [Data Binding](data-binding)
-4. [MVVM Basics](mvvm-basics)
+1. [Creating a project](#creating-a-project)
+2. [Basic XAML](#basic-xaml)
+    * [Tips](#tips)
+    * [Examples](#examples)
+3. [Data Binding](#data-binding)
+4. [MVVM Basics](#mvvm-basics)
 
 
 
@@ -114,6 +114,15 @@ Design something like this using grid
 
 ![image](https://user-images.githubusercontent.com/22704923/48545945-04879180-e902-11e8-9c97-b5a0a94ffcfb.png)
 
+#### Quick Note:
+When doing the exercise, you will find that vistual studio will actually give you some suggestion on what to auto-complete. Here is an example of what I'm talking about:
+![image](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/Suggestion.png)
+
+You can read up on every single of the element/property that XamarinForms provide in the <a href="https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/" target="_blank">XamarinForms Documentations</a>
+
+The documentation shows both the implementation of the UI element in XAML and C#.
+
+### This is the solution
 ```xml
 <Grid>
     <Grid.RowDefinitions>
@@ -166,6 +175,8 @@ Design something like this using grid
 </Grid>
 ```
 
+
+
 # Data Binding
 Data binding basically binds the UI with some data storage class, in this case normally the ViewModel. This allows us to completely separate the data from the UI. We can also separate a lot of UI logic from the UI itself, such as the function that is ran when a button is clicked. 
 
@@ -212,16 +223,17 @@ public MainPage()
 ```
 MainPage is a partial class because the definition of the class is split into 2 parts, 1 part in the .xaml and 1 part in the .cs file. Although they seem different and intuitively they can't combine, just know that the .xaml file will be compiled into the same intermediate language that the .cs file will be compiled into, and this is how the .xaml and .cs file is combined into 1. This also means that any variable you declare in the xaml file can be accessed in the .cs file and vice versa.
 
-To access UI element in the .cs file:
+To access UI element in the .cs file, you will need to give a name/identifier to the element.
+In this case, the grid element is given a name/identifier of "mainGrid":
 .xaml part
 ```XML
 <Grid x:Name="mainGrid">
    ....
 </Grid>
 ```
-Now you can access the grid in the .cs part.
+Now you can access the grid in the .cs part also known as the **Code Behind**.
 
-You can add elements directly to the grid like so in the .cs part
+You can add elements directly to the grid using the name/identifier like so in the .cs part
 ```csharp
 mainGrid.Children.Add(new Label() { Text = "HELLO" });
 ```
