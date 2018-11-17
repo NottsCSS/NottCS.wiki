@@ -115,7 +115,7 @@ Design something like this using grid
 ![image](https://user-images.githubusercontent.com/22704923/48545945-04879180-e902-11e8-9c97-b5a0a94ffcfb.png)
 
 #### Quick Note:
-When doing the exercise, you will find that vistual studio will actually given you some suggestion on what to auto-complete. Here is an example of what I'm talking about:
+When doing the exercise, you will find that vistual studio will actually give you some suggestion on what to auto-complete. Here is an example of what I'm talking about:
 ![image](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/Suggestion.png)
 
 You can read up on every single of the element/property that XamarinForms provide in the <a href="https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/" target="_blank">XamarinForms Documentations</a>
