@@ -1,11 +1,11 @@
 # Table of Contents
 
-1. [Creating a project](creating-a-project)
-2. [Basic XAML](basic-xaml)
-    * [Tips](tips)
-    * [Examples](examples)
-3. [Data Binding](data-binding)
-4. [MVVM Basics](mvvm-basics)
+1. [Creating a project](#creating-a-project)
+2. [Basic XAML](#basic-xaml)
+    * [Tips](#tips)
+    * [Examples](#examples)
+3. [Data Binding](#data-binding)
+4. [MVVM Basics](#mvvm-basics)
 
 
 
@@ -17,6 +17,7 @@ Select Cross-Platform
 Select Mobile App(Xamarin.Forms)
 ![image](https://user-images.githubusercontent.com/22704923/48537794-946f1080-e8ed-11e8-8800-f81ecde1eb91.png)
 
+Note: In case you cannot see Xamarin.Forms option you can go Visual Studio Installer and install .NET Mobile Development
 
 You should see something like this in Solution Explorer.
 
@@ -96,7 +97,7 @@ Takes up number of pixels according to the specified number
     <RowDefinition Height="100" />
 </Grid.RowDefinitions>
 ```
-In this case 100 pixels will be first allocated to the 3rd row. Then for the remaining space, 25% goes to 1st row, 75% goes to 2nd row
+In this case 100 pixels will be first allocated to the 3rd row. Then for the remaining space, 75% goes to 1st row, 25% goes to 2nd row
 
 ----
 ### **Assigning Child to Cell**
@@ -112,7 +113,16 @@ XAML uses 0 indexing, meaning the example below is assigned to the cell in row 2
 Design something like this using grid
 
 ![image](https://user-images.githubusercontent.com/22704923/48545945-04879180-e902-11e8-9c97-b5a0a94ffcfb.png)
-<!-- 
+
+#### Quick Note:
+When doing the exercise, you will find that vistual studio will actually give you some suggestion on what to auto-complete. Here is an example of what I'm talking about:
+![image](https://github.com/NottsCSS/NottCS/blob/WikiImage/WikiImages/Suggestion.png)
+
+You can read up on every single of the element/property that XamarinForms provide in the <a href="https://docs.microsoft.com/en-us/xamarin/xamarin-forms/user-interface/" target="_blank">XamarinForms Documentations</a>
+
+The documentation shows both the implementation of the UI element in XAML and C#.
+
+### This is the solution
 ```xml
 <Grid>
     <Grid.RowDefinitions>
@@ -163,9 +173,16 @@ Design something like this using grid
             VerticalOptions="End"
             Text="Submit" />
 </Grid>
-``` -->
+```
+
+
 
 # Data Binding
+Data binding basically binds the UI with some data storage class, in this case normally the ViewModel. This allows us to completely separate the data from the UI. We can also separate a lot of UI logic from the UI itself, such as the function that is ran when a button is clicked. 
+
+Through this, because most of our data and logic no longer relies on the UI, we can easily swap out the UI display, and we can easily test most of our logic without a UI. With the use of automated testing, we can save a lot of time testing the UI logic.
+
+Moreover it also makes code management simple, as the person in charge of UI styling doesn't need to care anything about where each data goes and so on.
 
 ## 1. Add a new class
 ![image](https://user-images.githubusercontent.com/22704923/48544781-567ae800-e8ff-11e8-8991-14d5262d9b08.png)
@@ -203,6 +220,22 @@ public MainPage()
     InitializeComponent();
     BindingContext = new MainViewModel();
 }
+```
+MainPage is a partial class because the definition of the class is split into 2 parts, 1 part in the .xaml and 1 part in the .cs file. Although they seem different and intuitively they can't combine, just know that the .xaml file will be compiled into the same intermediate language that the .cs file will be compiled into, and this is how the .xaml and .cs file is combined into 1. This also means that any variable you declare in the xaml file can be accessed in the .cs file and vice versa.
+
+To access UI element in the .cs file, you will need to give a name/identifier to the element.
+In this case, the grid element is given a name/identifier of "mainGrid":
+.xaml part
+```XML
+<Grid x:Name="mainGrid">
+   ....
+</Grid>
+```
+Now you can access the grid in the .cs part also known as the **Code Behind**.
+
+You can add elements directly to the grid using the name/identifier like so in the .cs part
+```csharp
+mainGrid.Children.Add(new Label() { Text = "HELLO" });
 ```
 
 ## 4. Bind the property from the XAML code
