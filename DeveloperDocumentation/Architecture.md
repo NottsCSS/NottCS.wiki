@@ -138,7 +138,6 @@ Usage:
 Basic flow:
 
 ## Data handling:
------------
 BLL: Business Logic Layer, i.e. ClubService, EventService, ParticipantService, etc.
 
 * Get:
@@ -165,7 +164,6 @@ So basically there are 3 sets of data:
 3) Remote database accessed through endpoint (Django)
 
 ## Synchronisation:
-----------
 
 ## Plan:
 1. SyncService.Sync()
@@ -175,3 +173,24 @@ So basically there are 3 sets of data:
 2. SyncService.FullSync()
 
     Performs full synchronisation, clears local database and pulls everything from remote to update. This should be called when a button somewhere is presseed, probably put the button in SettingsPage?
+
+
+## Special case
+Anything with an image.
+
+Get:
+1. Backend - URL
+2. Sqlite - URL
+3. ViewModel - URL
+
+Add/Update:
+1. Backend - byte[]
+2. Sqlite - URL
+3. ViewModel - local file path
+
+So basically what happens during an Add/Update is:
+1. ViewModel to select image
+2. Path is passed to some ImageService
+3. ImageService converts the path into a byte[]
+4. The byte[] is passed into the REST Service and passed to backend
+5. The resulting URL is then stored into Sqlite
