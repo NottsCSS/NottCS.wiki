@@ -2,12 +2,12 @@ This document serve to explain some stuff
 
 # Table of Contents
 1. [Creating A Service](#creating-a-service)
-1. [IoC Container](#ioc-container)
-2. [ViewModelLocator](#viewmodellocator)
-3. [Logging](#logging)
-4. [Navigation Service](#navigation-service)
-5. [Login Service](#login-service)
-6. [DTO](#dto)
+2. [IoC Container](#ioc-container)
+3. [ViewModelLocator](#viewmodellocator)
+4. [Logging](#logging)
+5. [Navigation Service](#navigation-service)
+6. [Login Service](#login-service)
+7. [Data Service](#data-service)
 
 --------------
 
@@ -128,8 +128,44 @@ Note that an exception will be thrown whenever there is a failure to login, it i
 On successful login, a token will be returned, which should be used in the RestService for communication with the backend.
 
 
+# Data Service
 
-<!-- ----------- -->
-<!-- # DTO
+Usage:
+1. [Data handling](#data-handling)
+2. [Synchronisation](#synchronisation)
 
-A DTO is basically a Data Transfer Object. Not to be confused with Model. These are basically dedicated for data transfer with the backend only, not to be used in anything else. Can refer to [this](https://stackoverflow.com/questions/3853749/what-is-the-difference-between-an-mvc-model-object-a-domain-object-and-a-dto),  -->
+![image](https://user-images.githubusercontent.com/22704923/48695598-846f6d80-ec1a-11e8-9aee-18e52601f123.png)
+Basic flow:
+
+## Data handling:
+-----------
+
+* Get:
+    1) ViewModel calls stuff like GetClubList() from business logic layer
+    2) BLL calls from local db since it is a get
+
+* Update:
+    1) ViewModel calls stuff like UpdateClub(Club club) from BLL
+    2) BLL checks for internet connectivity (throws if no internet, set application to offline mode)
+    3) BLL updates both local db and backend since it is an update
+    4) ViewModel calls GetClubList() again
+
+    **Note that if Offline Mode is enabled the ViewModel should not be able to call Add/Update/Delete**
+
+* Add:
+    Same as update
+
+* Delete:
+    Same as update
+
+So basically there are 3 sets of data:
+1) In memory data used by ViewModels
+2) Local database data used for caching
+3) Remote database accessed through endpoint
+
+## Synchronisation:
+----------
+
+1) ViewModel calls SyncService
+2) SyncService syncs remote and local
+3) SyncService returns and it is up to ViewModel to handle the rest
