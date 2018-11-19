@@ -139,9 +139,10 @@ Basic flow:
 
 ## Data handling:
 -----------
+BLL: Business Logic Layer, i.e. ClubService, EventService, ParticipantService, etc.
 
 * Get:
-    1) ViewModel calls stuff like GetClubList() from business logic layer
+    1) ViewModel calls stuff like GetClubList() from BLL
     2) BLL calls from local db since it is a get
 
 * Update:
@@ -159,13 +160,18 @@ Basic flow:
     Same as update
 
 So basically there are 3 sets of data:
-1) In memory data used by ViewModels
-2) Local database data used for caching
-3) Remote database accessed through endpoint
+1) In memory data used by ViewModels (ObservableCollection)
+2) Local database data used for caching (SQLite)
+3) Remote database accessed through endpoint (Django)
 
 ## Synchronisation:
 ----------
 
-1) ViewModel calls SyncService
-2) SyncService syncs remote and local
-3) SyncService returns and it is up to ViewModel to handle the rest
+## Plan:
+1. SyncService.Sync()
+
+    Synchronise based on time, preferred way of calling, should be called on Login but before Navigation
+
+2. SyncService.FullSync()
+
+    Performs full synchronisation, clears local database and pulls everything from remote to update. This should be called when a button somewhere is presseed, probably put the button in SettingsPage?
