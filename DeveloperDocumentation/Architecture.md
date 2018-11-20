@@ -138,7 +138,7 @@ Usage:
 Basic flow:
 
 ## Data handling:
-BLL: Business Logic Layer, i.e. ClubService, EventService, ParticipantService, etc.
+BLL: Business Logic Layer, i.e. ClubService, EventService, MemberService, etc.
 
 * Get:
     1) ViewModel calls stuff like GetClubList() from BLL
@@ -148,7 +148,7 @@ BLL: Business Logic Layer, i.e. ClubService, EventService, ParticipantService, e
     1) ViewModel calls stuff like UpdateClub(Club club) from BLL
     2) BLL checks for internet connectivity (throws if no internet, set application to offline mode)
     3) BLL updates both local db and backend since it is an update
-    4) ViewModel calls GetClubList() again
+    4) ViewModel calls GetClubList() again (note that this only pulls from local, for full remote update need to call sync service)
 
     **Note that if Offline Mode is enabled the ViewModel should not be able to call Add/Update/Delete**
 
@@ -163,19 +163,20 @@ So basically there are 3 sets of data:
 2) Local database data used for caching (SQLite)
 3) Remote database accessed through endpoint (Django)
 
+
 ## Synchronisation:
 
-## Plan:
+### **Plan:**
 1. SyncService.Sync()
-
     Synchronise based on time, preferred way of calling, should be called on Login but before Navigation
 
 2. SyncService.FullSync()
 
     Performs full synchronisation, clears local database and pulls everything from remote to update. This should be called when a button somewhere is presseed, probably put the button in SettingsPage?
 
+Currently the Sync() method is using the FullSync() implementation due to lack of backend support. Also need to take care of data race conditions due to multiple access of the Sqlite database (loading data while syncing).
 
-## Special case
+### **Special case**
 Anything with an image.
 
 Get:
@@ -184,7 +185,7 @@ Get:
 3. ViewModel - URL
 
 Add/Update:
-1. Backend - byte[]
+1. Backend - URL
 2. Sqlite - URL
 3. ViewModel - local file path
 
@@ -194,3 +195,4 @@ So basically what happens during an Add/Update is:
 3. ImageService converts the path into a byte[]
 4. The byte[] is passed into the REST Service and passed to backend
 5. The resulting URL is then stored into Sqlite
+6. The next time the image is displayed on ViewModel would be through the URL in Sqlite
