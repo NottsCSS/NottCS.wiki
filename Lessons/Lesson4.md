@@ -58,7 +58,7 @@ public static async Task AsyncConsolePrint(){
     }
 }
 ```
-Note that in **Example 1** there is no need to return a Task, as the method is marked async which will remove the Task wrapper, so the function should only return **void**.
+Note that in **Example 1** there is no need to return a Task, as the method is marked async which will remove the Task wrapper, so the function should only return **void**, even if the return type is marked as **Task**
 
 ### Example 2 (bad):
 ```csharp
@@ -75,6 +75,8 @@ public static async Task<int> AsyncCalculate()
 }
 ```
 In **Example 2**, you would get warnings saying that the method runs synchronously. What this means is that throughout the entire function call, you never yielded control back to the caller, so it is not considered asynchronous!
+
+**Note:** The return type of this function is **Task&lt;int&gt;** but we only return **int** from the function
 
 ### Example 3 (good):
 ```csharp
@@ -119,6 +121,38 @@ Sample console output:
 
 ![image](https://raw.githubusercontent.com/NottsCSS/NottCS/WikiImage/WikiImages/AsyncConsoleOutputSample.png)
 
+
+## Fake async
+Note that I am about to demonstrate horrible code that pretends to be async but is not. The function that you call will never return to the caller until it returns in this case, similar to a normal function.
+
+
+Example:
+```csharp
+public static Task BadAsync()
+{
+    for (int i = 0; i < 100; i++)
+    {
+        Console.Write(i);
+    }
+    Console.WriteLine("-------------");
+    return Task.CompletedTask;
+}
+```
+Because this function is not marked **async**, we need to return a **Task** instead of nothing.
+
+This example is **poison**, try awaiting this inside AsyncConsolePrint() before the function returns, like so:
+```csharp
+public static async Task AsyncConsolePrint()
+{
+    await BadAsync();
+    for (int i = 0; i < 10; i++)
+    {
+        Console.WriteLine(i);
+        await Task.Delay(10); //yields control back to the function caller for 10ms
+    }
+}
+```
+You will realise that when **await**ing BadAsync() the program never goes back to Main()!!!! If you remove **await Task.Delay**, then this function just became truly synchronous... even when it is marked async...
 
 # Issues with Parallel Processing
 
