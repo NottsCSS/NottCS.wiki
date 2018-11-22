@@ -5,6 +5,8 @@
 
 [Lesson 3](Lesson3)
 
+[Lesson 4](Lesson3)
+
 # Developer Zone
 
 [Project Architecture](Architecture)
