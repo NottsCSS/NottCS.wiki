@@ -43,6 +43,7 @@ Multithreading is a process of executing multiple threads simultaneously. So at 
 
 # Asynchronous & Multithreading in C#
 
+
 ## async, await & Task
 **async** stands for asynchronous, while **await** stands for asynchronous wait.
 * **async** is used to mark a function as async, which means it is a function that can yield control halfway and then jump back in when needed. Whenever a function with return type Task&lt;T&gt; is marked async, the function only needs to return a value of type T. 
@@ -99,6 +100,13 @@ In **Example 3**, we combine the concept of multithreading and asynchronous toge
 
 **Note:** The **()=>{}** syntax is known as a lambda expression, also called an anonymous function. This is basically a function without a name, which allows you to declare a function inside a function.
 ### Combining the Example 1,3 in a Console Application
+
+Remember to include these in your file:
+```csharp
+using System.Threading;
+using System.Threading.Tasks;
+```
+
 Main function:
 ```csharp
 static void Main()
