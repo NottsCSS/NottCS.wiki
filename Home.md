@@ -7,7 +7,7 @@ Welcome to the NottCS wiki!
 
 [Lesson 3 - Basic XAML and Xamarin.Forms overview](Lesson3)
 
-[Lesson 3 - C# async, multithreading and more XAML data binding](Lesson3)
+[Lesson 4 - C# async, multithreading and more XAML data binding](Lesson4)
 
 # Developer Documentation
 [Project Architecture](Architecture)
