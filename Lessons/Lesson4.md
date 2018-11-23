@@ -75,6 +75,8 @@ static void Main()
 }
 ```
 
+The "Hello World" will be printed while the AsyncConsolePrint is running, this is because during the **await** statement in AsyncConsolePrint the code execution will return to Main() before the **await** completes.
+
 ### Example 2 (bad):
 ```csharp
 public static async Task<int> AsyncCalculate()
