@@ -62,6 +62,11 @@ public static async Task AsyncConsolePrint(){
 ```
 Note that in **Example 1** there is no need to return a Task, as the method is marked async which will remove the Task wrapper, so the function should only return **void**, even if the return type is marked as **Task**
 
+Remember to include these in your file:
+```csharp
+using System.Threading;
+using System.Threading.Tasks;
+```
 
 Trying out example 1:
 Main function:
