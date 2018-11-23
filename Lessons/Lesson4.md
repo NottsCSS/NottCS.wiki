@@ -61,6 +61,19 @@ public static async Task AsyncConsolePrint(){
 ```
 Note that in **Example 1** there is no need to return a Task, as the method is marked async which will remove the Task wrapper, so the function should only return **void**, even if the return type is marked as **Task**
 
+
+Trying out example 1:
+Main function:
+```csharp
+static void Main()
+{
+    Task task1 = AsyncConsolePrint();
+    Console.WriteLine("Hello World");
+    task1.Wait();
+    Thread.Sleep(10000); // for some extra time for us to look at the console output
+}
+```
+
 ### Example 2 (bad):
 ```csharp
 public static async Task<int> AsyncCalculate()
