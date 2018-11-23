@@ -162,5 +162,129 @@ public static async Task AsyncConsolePrint()
 ```
 You will realise that when **await**ing BadAsync() the program never goes back to Main()!!!! If you remove **await Task.Delay**, then this function just became truly synchronous... even when it is marked async...
 
+# More XAML Data Binding
+
+The aim of this is to notify the UI for a re-rendering whenever a data has changed in the ViewModel. For example, when you set the **Name** property through a function inside the ViewModel, you will realise that the UI that is binded to the **Name** property will not update.
+
+## Problem Demonstration
+
+To demonstrate this, follow up on the code from the [previous lesson](Lesson3#data-binding), edit the **Print()** function to update the **Name** property. This is demonstrated below:
+```csharp
+public class MainViewModel
+{
+    public string Name { get; set; }
+    public string StudentId { get; set; }
+    public string Email { get; set; }
+
+    public ICommand ClickCommand {
+        get { return new Xamarin.Forms.Command(Print); }
+    }
+    private void Print()
+    {
+        Debug.WriteLine($"Name is originally {Name}");
+        Name = "New Name"
+        Debug.WriteLine($"Name is now {Name}");
+        Debug.WriteLine($"StudentId: {StudentId}");
+        Debug.WriteLine($"Email: {Email}");
+    }
+}
+```
+Now verify that the text in the **Entry** does not update itself, even if the binded property's value has changed.
+
+## Solution
+
+In order to notify the UI to update whenever a property in the ViewModel has changed, we need to implement the INotifyPropertyChanged interface to the ViewModel. This is done as such:
+```csharp
+public class MainViewModel : INotifyPropertyChanged
+{
+    public string Name { get; set; }
+    public string StudentId { get; set; }
+    public string Email { get; set; }
+
+    public ICommand ClickCommand {
+        get { return new Xamarin.Forms.Command(Print); }
+    }
+    private void Print()
+    {
+        Debug.WriteLine($"Name is originally {Name}");
+        Name = "New Name"
+        Debug.WriteLine($"Name is now {Name}");
+        Debug.WriteLine($"StudentId: {StudentId}");
+        Debug.WriteLine($"Email: {Email}");
+    }
+    //INotifyPropertyChanged requirement
+    public event PropertyChangedEventHandler PropertyChanged;
+
+    //INotifyPropertyChanged helper
+    protected virtual void OnPropertyChanged([CallerMemberName] string propertyName = null)
+    {
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(propertyName));
+    }
+}
+```
+
+**Note:** A helper function is also implemented, such that our code below will be easier to understand.
+
+Now our requirement is to notify the UI to update whenever we set the **Name** property, so we override the setter of **Name** such that every time Name is set, the UI is notified. This can be done as such:
+
+Original:
+```csharp
+public string Name { get; set; }
+```
+New:
+```csharp        
+private string _name;
+public string Name
+{
+    get => _name;
+    set
+    {
+        _name = value;
+        PropertyChanged?.Invoke(this, new PropertyChangedEventArgs("Name"));
+    }
+}
+```
+
+What we have done here 
+
+<!-- When you add a **BindingContext** object that implements **INotifyPropertyChanged**, the the View will automatically subscribe to the PropertyChanged event which is required by INotifyPropertyChanged. This means that if your ViewModel implements **INotifyPropertyChanged**, you can now tell the View that something has changed through the PropertyChanged event. -->
+
+The basic flow is:
+1. View bind to a ViewModel that implements INotifyPropertyChanged
+2. ViewModel invokes the PropertyChanged event required by INotifyPropertyChanged, with a string that corresponds to the name of the changed property, i.e. if the xaml binds to the **Name** property, then call PropertyChanged?.Invoke("Name")
+3. The UI will now know which property has changed and the UI will re-render accordingly, i.e. Updating the Entry that is binded to the **Name** property
+
+## Example
+Working from the stuff from [last week](Lesson3#data-binding),
+
+### Step 1: Implement INotifyPropertyChanged to MainViewModel
+```csharp
+public class MainViewModel : INotifyPropertyChanged
+{
+    public string Name { get; set; }
+    public string StudentId { get; set; }
+    public string Email { get; set; }
+
+    public ICommand ClickCommand {
+        get { return new Xamarin.Forms.Command(Print); }
+    }
+    private void Print()
+    {
+        Debug.WriteLine($"Name: {Name}");
+        Debug.WriteLine($"StudentId: {StudentId}");
+        Debug.WriteLine($"Email: {Email}");
+    }
+    //INotifyPropertyChanged requirement
+    public event PropertyChangedEventHandler PropertyChanged;
+}
+```
+The INotifyPropertyChanged requires an event called PropertyChanged, so just creating it will meet the requiment of the interface.
+
+
+### Step 2: Call the PropertyChanged event
+
+
+# More async Examples
+
 # Issues with Parallel Processing
 
