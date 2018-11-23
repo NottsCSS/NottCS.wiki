@@ -4,6 +4,7 @@
     * [Asynchronous](#asynchronous)
     * [Multithreading](#multithreading)
 2. [Asynchronous & Multithreading in C#](#asynchronous-&-multithreading-in-c#)
+3. [More XAML Data Binding](#more-xaml-data-binding)
 3. [Issues with Parallel Processing](#issues-with-parallel-processing)
 
 # Asynchronous vs Multithreading
